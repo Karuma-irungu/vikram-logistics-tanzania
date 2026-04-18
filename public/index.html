@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Logistics Tanzania Limited — VLT | One-Stop Logistics Provider</title>
+  <meta name="description" content="Vikram Logistics Tanzania Limited (VLT) — Leading integrated logistics and supply chain company in Tanzania. Port clearance, freight forwarding, road transport across East & Central Africa." />
+  <meta name="keywords" content="logistics Tanzania, freight forwarding Tanzania, customs clearance, transport East Africa, VLT, Vikram Logistics" />
+  <meta property="og:title" content="Vikram Logistics Tanzania Limited" />
+  <meta property="og:description" content="Your one-stop logistics service provider across East & Central Africa." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ──────────────────────────────────────────
+       CSS CUSTOM PROPERTIES
+    ────────────────────────────────────────── */
+    :root {
+      --c-bg:        #060d1a;
+      --c-surface:   #0b1929;
+      --c-card:      #0f2035;
+      --c-border:    rgba(255,255,255,0.07);
+      --c-gold:      #e8a325;
+      --c-gold-lt:   #f5c65a;
+      --c-teal:      #19c6b5;
+      --c-teal-dk:   #0e8a7e;
+      --c-white:     #f0f4fa;
+      --c-muted:     #7a90ab;
+      --c-danger:    #e05252;
+      --c-success:   #34d399;
+
+      --f-display: 'Syne', sans-serif;
+      --f-body:    'DM Sans', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 36px;
+
+      --shadow-card: 0 8px 40px rgba(0,0,0,0.45);
+      --shadow-glow-gold: 0 0 40px rgba(232,163,37,0.25);
+      --shadow-glow-teal: 0 0 40px rgba(25,198,181,0.20);
+
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ──────────────────────────────────────────
+       RESET & BASE
+    ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--c-bg);
+      color: var(--c-white);
+      font-family: var(--f-body);
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    #cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 12px; height: 12px;
+      background: var(--c-gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+      mix-blend-mode: difference;
+    }
+    #cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(232,163,37,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s;
+    }
+
+    /* ──────────────────────────────────────────
+       INTERACTIVE GRADIENT BACKGROUND CANVAS
+    ────────────────────────────────────────── */
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ──────────────────────────────────────────
+       LAYOUT WRAPPER
+    ────────────────────────────────────────── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ──────────────────────────────────────────
+       NAVIGATION
+    ────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+
+    #navbar.scrolled {
+      background: rgba(6, 13, 26, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--c-gold), var(--c-teal));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--c-bg);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-logo-text span:first-child {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--c-white);
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span:last-child {
+      font-size: 11px;
+      color: var(--c-gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--c-muted);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--c-gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--c-white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--c-gold), #c97d1a);
+      color: var(--c-bg) !important;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: all var(--transition) !important;
+      box-shadow: 0 4px 16px rgba(232,163,37,0.3);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(232,163,37,0.4) !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    #nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    #nav-toggle span {
+      width: 24px; height: 2px;
+      background: var(--c-white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ──────────────────────────────────────────
+       HERO SECTION
+    ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,163,37,0.12);
+      border: 1px solid rgba(232,163,37,0.25);
+      border-radius: 50px;
+      padding: 6px 16px 6px 8px;
+      font-size: 12px;
+      color: var(--c-gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+
+    .hero-badge-dot {
+      width: 8px; height: 8px;
+      background: var(--c-gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-title {
+      font-family: var(--f-display);
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      animation: fadeSlideUp 0.8s 0.1s ease both;
+    }
+
+    .hero-title .line-gold {
+      background: linear-gradient(90deg, var(--c-gold), var(--c-gold-lt));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title .line-teal {
+      color: var(--c-teal);
+    }
+
+    .hero-subtitle {
+      margin-top: 24px;
+      font-size: 17px;
+      color: var(--c-muted);
+      max-width: 460px;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeSlideUp 0.8s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--c-gold), #c97d1a);
+      color: var(--c-bg);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(232,163,37,0.35);
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(232,163,37,0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--c-white);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--f-display);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      animation: fadeSlideUp 0.8s 0.4s ease both;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--c-card);
+    }
+
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85) saturate(1.1);
+    }
+
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(6,13,26,0.5) 0%, transparent 60%);
+    }
+
+    /* Floating stat cards */
+    .hero-float-card {
+      position: absolute;
+      background: rgba(11,25,41,0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-float-card.card-1 {
+      bottom: -24px;
+      left: -24px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-float-card.card-2 {
+      top: -16px;
+      right: -20px;
+      animation: float 4s 1.5s ease-in-out infinite;
+    }
+
+    .hero-float-card .stat-val {
+      font-family: var(--f-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--c-gold);
+      line-height: 1;
+    }
+
+    .hero-float-card .stat-lbl {
+      font-size: 11px;
+      color: var(--c-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* ──────────────────────────────────────────
+       TICKER STRIP
+    ────────────────────────────────────────── */
+    #ticker {
+      background: linear-gradient(90deg, var(--c-gold), var(--c-gold-lt), var(--c-gold));
+      padding: 12px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 28s linear infinite;
+      width: max-content;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 32px;
+      font-family: var(--f-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--c-bg);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .ticker-dot {
+      width: 5px; height: 5px;
+      background: rgba(6,13,26,0.35);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ──────────────────────────────────────────
+       SECTION COMMONS
+    ────────────────────────────────────────── */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--c-teal);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--f-display);
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.12;
+      color: var(--c-white);
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--c-muted);
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+
+    /* ──────────────────────────────────────────
+       ABOUT SECTION
+    ────────────────────────────────────────── */
+    #about {
+      background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-surface) 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 1 / 1.1;
+    }
+
+    .about-img-main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8) saturate(1.1);
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 55%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 4px solid var(--c-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-img-accent img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 4/3;
+    }
+
+    .about-registration {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--c-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--c-border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin-top: 28px;
+    }
+
+    .about-registration svg {
+      color: var(--c-teal);
+    }
+
+    .about-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .value-chip {
+      background: rgba(25,198,181,0.1);
+      border: 1px solid rgba(25,198,181,0.2);
+      color: var(--c-teal);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ──────────────────────────────────────────
+       SERVICES SECTION
+    ────────────────────────────────────────── */
+    #services {
+      background: var(--c-surface);
+    }
+
+    .services-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: all var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--c-gold), var(--c-teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(232,163,37,0.25);
+      box-shadow: var(--shadow-glow-gold);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(232,163,37,0.15), rgba(25,198,181,0.1));
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      color: var(--c-gold);
+    }
+
+    .service-name {
+      font-family: var(--f-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--c-white);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--c-muted);
+      line-height: 1.65;
+    }
+
+    /* ──────────────────────────────────────────
+       COVERAGE SECTION
+    ────────────────────────────────────────── */
+    #coverage {
+      background: var(--c-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coverage-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .coverage-map-wrap {
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+    }
+
+    .map-svg-container {
+      width: 100%;
+      aspect-ratio: 1;
+      position: relative;
+    }
+
+    /* Animated coverage route */
+    .route-path {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: drawPath 3s 1s ease forwards;
+    }
+
+    .coverage-countries {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .country-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--c-border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: var(--c-white);
+      transition: all var(--transition);
+    }
+
+    .country-badge:hover {
+      background: rgba(232,163,37,0.1);
+      border-color: rgba(232,163,37,0.3);
+      color: var(--c-gold);
+    }
+
+    .country-dot {
+      width: 8px; height: 8px;
+      background: var(--c-teal);
+      border-radius: 50%;
+    }
+
+    /* ──────────────────────────────────────────
+       STATS SECTION
+    ────────────────────────────────────────── */
+    #stats {
+      padding: 80px 0;
+      background: linear-gradient(135deg, rgba(232,163,37,0.08) 0%, rgba(25,198,181,0.08) 100%);
+      border-top: 1px solid var(--c-border);
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--c-border);
+    }
+
+    .stat-item {
+      background: var(--c-surface);
+      padding: 48px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--c-gold), var(--c-teal));
+      transition: width 0.5s ease;
+    }
+
+    .stat-item:hover::before { width: 70%; }
+    .stat-item:hover { background: var(--c-card); }
+
+    .stat-num {
+      font-family: var(--f-display);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--c-gold), var(--c-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--c-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* ──────────────────────────────────────────
+       TESTIMONIAL SECTION
+    ────────────────────────────────────────── */
+    #testimonial {
+      background: var(--c-surface);
+    }
+
+    .testimonial-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-family: var(--f-display);
+      font-size: 120px;
+      line-height: 0.5;
+      color: rgba(232,163,37,0.15);
+      margin-bottom: 32px;
+    }
+
+    .quote-text {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--c-white);
+      line-height: 1.7;
+      letter-spacing: 0.2px;
+    }
+
+    .quote-text em {
+      color: var(--c-gold-lt);
+      font-style: normal;
+    }
+
+    .quote-author {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .quote-author-avatar {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--c-gold), var(--c-teal));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-display);
+      font-weight: 800;
+      color: var(--c-bg);
+      font-size: 14px;
+    }
+
+    .quote-author-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--c-white);
+    }
+
+    .quote-author-info span {
+      font-size: 13px;
+      color: var(--c-muted);
+    }
+
+    /* ──────────────────────────────────────────
+       CONTACT SECTION
+    ────────────────────────────────────────── */
+    #contact {
+      background: var(--c-bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .contact-info-icon {
+      width: 46px; height: 46px;
+      border-radius: var(--radius-sm);
+      background: rgba(232,163,37,0.1);
+      border: 1px solid rgba(232,163,37,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-gold);
+      flex-shrink: 0;
+    }
+
+    .contact-info-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--c-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-info-value {
+      font-size: 15px;
+      color: var(--c-white);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .contact-info-value a {
+      color: var(--c-gold);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .contact-info-value a:hover { color: var(--c-gold-lt); }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .social-btn {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-muted);
+      text-decoration: none;
+      transition: all var(--transition);
+      font-size: 15px;
+    }
+
+    .social-btn:hover {
+      background: rgba(232,163,37,0.12);
+      border-color: rgba(232,163,37,0.3);
+      color: var(--c-gold);
+      transform: translateY(-2px);
+    }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+    }
+
+    .form-title {
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-family: var(--f-body);
+      font-size: 14px;
+      color: var(--c-white);
+      outline: none;
+      transition: all var(--transition);
+      -webkit-appearance: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.2);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(232,163,37,0.5);
+      background: rgba(232,163,37,0.05);
+      box-shadow: 0 0 0 3px rgba(232,163,37,0.08);
+    }
+
+    .form-group select option { background: var(--c-card); }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--c-gold), #c97d1a);
+      color: var(--c-bg);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--f-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 6px 20px rgba(232,163,37,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(232,163,37,0.45);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-msg {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      display: none;
+    }
+
+    .form-msg.success {
+      background: rgba(52,211,153,0.12);
+      border: 1px solid rgba(52,211,153,0.3);
+      color: var(--c-success);
+    }
+
+    .form-msg.error {
+      background: rgba(224,82,82,0.12);
+      border: 1px solid rgba(224,82,82,0.3);
+      color: var(--c-danger);
+    }
+
+    /* ──────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────── */
+    footer {
+      background: rgba(6,13,26,0.98);
+      border-top: 1px solid var(--c-border);
+      padding: 60px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      color: var(--c-muted);
+      line-height: 1.7;
+      margin: 16px 0 24px;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--f-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--c-white);
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--c-muted);
+      font-size: 14px;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--c-gold); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--c-muted);
+      margin-bottom: 12px;
+    }
+
+    .footer-contact-item svg { color: var(--c-gold); flex-shrink: 0; margin-top: 2px; }
+
+    .footer-bottom {
+      border-top: 1px solid var(--c-border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--c-muted);
+    }
+
+    .footer-bottom a {
+      color: var(--c-gold);
+      text-decoration: none;
+    }
+
+    /* ──────────────────────────────────────────
+       SCROLL TO TOP
+    ────────────────────────────────────────── */
+    #scroll-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 46px; height: 46px;
+      background: var(--c-gold);
+      color: var(--c-bg);
+      border: none;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all var(--transition);
+      z-index: 500;
+      box-shadow: 0 4px 16px rgba(232,163,37,0.4);
+    }
+
+    #scroll-top.visible { opacity: 1; transform: translateY(0); }
+    #scroll-top:hover { background: var(--c-gold-lt); transform: translateY(-2px); }
+
+    /* ──────────────────────────────────────────
+       ANIMATIONS
+    ────────────────────────────────────────── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @keyframes drawPath {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ──────────────────────────────────────────
+       RESPONSIVE
+    ────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .coverage-inner { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 0; right: 0; height: 100vh; width: 280px; background: rgba(6,13,26,0.97); backdrop-filter: blur(20px); padding: 80px 32px 32px; z-index: 999; gap: 24px; transform: translateX(100%); transition: transform 0.3s ease; }
+      .nav-links.open { display: flex; transform: translateX(0); }
+      .nav-links a { font-size: 16px; }
+      #nav-toggle { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      section { padding: 70px 0; }
+      #cursor, #cursor-ring { display: none; }
+      body { cursor: auto; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive cursors -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Animated gradient canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="page-wrap">
+
+    <!-- ──── NAVBAR ──── -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <div class="nav-logo-mark">VLT</div>
+          <div class="nav-logo-text">
+            <span>Vikram Logistics</span>
+            <span>Tanzania Limited</span>
+          </div>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#coverage">Coverage</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+        </ul>
+
+        <div id="nav-toggle" onclick="toggleNav()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ──── HERO ──── -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              East &amp; Central Africa's Trusted Carrier
+            </div>
+
+            <h1 class="hero-title">
+              Moving Africa<br>
+              <span class="line-gold">Forward.</span><br>
+              <span class="line-teal">Together.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Vikram Logistics Tanzania Limited (VLT) is your one-stop logistics partner — delivering port clearance, freight forwarding, and road transport across 8 nations.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn-primary">
+                <i data-lucide="send" style="width:16px;height:16px"></i>
+                Request a Quote
+              </a>
+              <a href="#services" class="btn-secondary">
+                <i data-lucide="layout-grid" style="width:16px;height:16px"></i>
+                Our Services
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&auto=format&fit=crop"
+                alt="Logistics trucks on the road — Vikram Logistics Tanzania"
+                loading="eager"
+              />
+              <div class="hero-img-overlay"></div>
+            </div>
+
+            <div class="hero-float-card card-1">
+              <div class="stat-val">8+</div>
+              <div class="stat-lbl">Countries Served</div>
+            </div>
+
+            <div class="hero-float-card card-2">
+              <div class="stat-val">50+</div>
+              <div class="stat-lbl">Fleet Vehicles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── TICKER ──── -->
+    <div id="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track">
+        <!-- Items injected by JS -->
+      </div>
+    </div>
+
+    <!-- ──── ABOUT ──── -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap reveal">
+            <div class="about-img-main">
+              <img
+                src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=700&auto=format&fit=crop"
+                alt="Port operations — Dar es Salaam"
+              />
+            </div>
+            <div class="about-img-accent">
+              <img
+                src="https://images.unsplash.com/photo-1519003300449-424ad0405076?w=500&auto=format&fit=crop"
+                alt="VLT Transport fleet"
+              />
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="section-label">About VLT</span>
+            <h2 class="section-title">Dynamic Team.<br>Proven Results.</h2>
+            <p class="section-desc">
+              VLT is a young and dynamic company with an experienced management team, aiming to become a leading integrated global logistics and supply chain management company — providing business-enabling solutions and exceeding customer expectations across East and Central Africa.
+            </p>
+            <p class="section-desc" style="margin-top:14px">
+              With a large transport fleet and deep regional expertise, VLT curbs logistics demand for a ready market — from the Port of Dar es Salaam all the way to landlocked Central Africa.
+            </p>
+
+            <div class="about-values">
+              <span class="value-chip">Customer First</span>
+              <span class="value-chip">Innovation</span>
+              <span class="value-chip">Integrity</span>
+              <span class="value-chip">Excellence</span>
+              <span class="value-chip">Sustainability</span>
+            </div>
+
+            <div class="about-registration">
+              <i data-lucide="shield-check" style="width:15px;height:15px"></i>
+              Registered under BRELA, Tanzania Companies Act 2002
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── SERVICES ──── -->
+    <section id="services">
+      <div class="container">
+        <div class="services-head reveal">
+          <div>
+            <span class="section-label">What We Do</span>
+            <h2 class="section-title">End-to-End<br>Logistics Solutions</h2>
+          </div>
+          <p class="section-desc" style="max-width:320px;">From port to doorstep — we handle every link in the supply chain with precision and care.</p>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── STATS ──── -->
+    <section id="stats">
+      <div class="container">
+        <div class="stats-grid" id="stats-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── COVERAGE ──── -->
+    <section id="coverage">
+      <div class="container">
+        <div class="coverage-inner">
+          <div class="reveal">
+            <span class="section-label">Operational Reach</span>
+            <h2 class="section-title">Connecting<br>the Continent</h2>
+            <p class="section-desc">
+              VLT operates seamlessly across 8 countries — with Tanzania as the hub and the entire East and Central African corridor as our territory.
+            </p>
+
+            <div class="coverage-countries" id="coverage-countries">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <div class="coverage-map-wrap reveal">
+            <svg viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+              <!-- Tanzania (hub) -->
+              <ellipse cx="160" cy="190" rx="38" ry="28" fill="rgba(232,163,37,0.2)" stroke="#e8a325" stroke-width="1.5"/>
+              <circle cx="160" cy="190" r="6" fill="#e8a325"/>
+              <text x="160" y="225" text-anchor="middle" fill="#e8a325" font-size="9" font-family="Syne,sans-serif" font-weight="700">TANZANIA</text>
+              <text x="160" y="234" text-anchor="middle" fill="#e8a325" font-size="7" font-family="DM Sans,sans-serif">(HQ)</text>
+
+              <!-- Kenya -->
+              <circle cx="185" cy="150" r="5" fill="#19c6b5"/>
+              <text x="193" y="153" fill="#7a90ab" font-size="8" font-family="DM Sans,sans-serif">Kenya</text>
+              <line x1="164" y1="163" x2="183" y2="154" stroke="#19c6b5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+              <!-- Uganda -->
+              <circle cx="145" cy="125" r="5" fill="#19c6b5"/>
+              <text x="153" y="128" fill="#7a90ab" font-size="8" font-family="DM Sans,sans-serif">Uganda</text>
+              <line x1="156" y1="163" x2="148" y2="130" stroke="#19c6b5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+              <!-- Rwanda -->
+              <circle cx="118" cy="158" r="5" fill="#19c6b5"/>
+              <text x="86" y="161" fill="#7a90ab" font-size="8" font-family="DM Sans,sans-serif">Rwanda</text>
+              <line x1="123" y1="162" x2="148" y2="175" stroke="#19c6b5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+              <!-- Burundi -->
+              <circle cx="120" cy="175" r="5" fill="#19c6b5"/>
+              <text x="85" y="178" fill="#7a90ab" font-size="8" font-family="DM Sans,sans-serif">Burundi</text>
+              <line x1="125" y1="177" x2="148" y2="183" stroke="#19c6b5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+              <!-- DRC -->
+              <circle cx="100" cy="200" r="5" fill="#19c6b5"/>
+              <text x="65" y="203" fill="#7a90ab" font-size="8" font-family="DM Sans,sans-serif">DR Congo</text>
+              <line x1="105" y1="201" x2="140" y2="193" stroke="#19c6b5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+              <!-- Zambia -->
+              <circle cx="140" cy="240" r="5" fill="#19c6b5"/>
+              <text x="148" y="243" fill="#7a90ab" font-size="8" font-family="DM Sans,sans-serif">Zambia</text>
+              <line x1="147" y1="237" x2="157" y2="216" stroke="#19c6b5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+              <!-- Malawi -->
+              <circle cx="183" cy="244" r="5" fill="#19c6b5"/>
+              <text x="190" y="247" fill="#7a90ab" font-size="8" font-family="DM Sans,sans-serif">Malawi</text>
+              <line x1="183" y1="239" x2="170" y2="216" stroke="#19c6b5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+
+              <!-- Dar es Salaam port label -->
+              <circle cx="196" cy="205" r="4" fill="rgba(232,163,37,0.6)" stroke="#e8a325" stroke-width="1"/>
+              <text x="200" y="208" fill="#e8a325" font-size="7" font-family="DM Sans,sans-serif">Port DSM</text>
+
+              <!-- Decorative grid lines -->
+              <line x1="0" y1="100" x2="300" y2="100" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="0" y1="200" x2="300" y2="200" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="100" y1="0" x2="100" y2="340" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="200" y1="0" x2="200" y2="340" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+            </svg>
+
+            <p style="font-size:12px;color:var(--c-muted);text-align:center;margin-top:16px;">
+              ● Hub: Dar es Salaam &nbsp;|&nbsp; ● Active routes
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── TESTIMONIAL ──── -->
+    <section id="testimonial" style="background:var(--c-surface)">
+      <div class="container">
+        <div class="testimonial-wrap reveal">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote-text">
+            Once cargo is loaded, delivery is made <em>like clockwork</em>. We receive tracking reports every day and progress is clearly specified. Without question or equivocation, Vikram Logistics has <em>always been our choice</em> for all long haulage needs.
+          </p>
+          <div class="quote-author">
+            <div class="quote-author-avatar">TRH</div>
+            <div class="quote-author-info">
+              <strong>Tanzania Road Haulage (1980) Ltd.</strong>
+              <span>Verified Long-Term Client</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── CONTACT ──── -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <span class="section-label">Get in Touch</span>
+            <h2 class="section-title">Let's Move<br>Your Cargo.</h2>
+            <p class="section-desc">Our team is ready with an accurate and timely quote for all your logistics needs.</p>
+
+            <div style="margin-top:40px">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i data-lucide="map-pin" style="width:18px;height:18px"></i>
+                </div>
+                <div>
+                  <div class="contact-info-label">Headquarters</div>
+                  <div class="contact-info-value">Urban Rose Tower, Mezzanine Floor<br>Jamhuri / Asia Street, Dar es Salaam, Tanzania</div>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i data-lucide="phone" style="width:18px;height:18px"></i>
+                </div>
+                <div>
+                  <div class="contact-info-label">Phone</div>
+                  <div class="contact-info-value">
+                    <a href="tel:+255715439843">+255 715 439 843</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i data-lucide="mail" style="width:18px;height:18px"></i>
+                </div>
+                <div>
+                  <div class="contact-info-label">Email</div>
+                  <div class="contact-info-value">
+                    <a href="mailto:md@vikramlogistics.co.tz">md@vikramlogistics.co.tz</a><br>
+                    <a href="mailto:hr@vikramlogistics.co.tz" style="color:var(--c-muted)">hr@vikramlogistics.co.tz</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i data-lucide="globe" style="width:18px;height:18px"></i>
+                </div>
+                <div>
+                  <div class="contact-info-label">Website</div>
+                  <div class="contact-info-value">
+                    <a href="https://www.vikramlogistics.co.tz" target="_blank" rel="noopener">www.vikramlogistics.co.tz</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="https://www.linkedin.com/company/vikram-logistics-tanzania-limited" target="_blank" rel="noopener" class="social-btn" title="LinkedIn">
+                <i data-lucide="linkedin" style="width:16px;height:16px"></i>
+              </a>
+              <a href="https://www.facebook.com/Vikramlogistics.co.tz/" target="_blank" rel="noopener" class="social-btn" title="Facebook">
+                <i data-lucide="facebook" style="width:16px;height:16px"></i>
+              </a>
+              <a href="https://www.instagram.com/_vikram_logistics/" target="_blank" rel="noopener" class="social-btn" title="Instagram">
+                <i data-lucide="instagram" style="width:16px;height:16px"></i>
+              </a>
+              <a href="https://www.youtube.com/@VikramLogisticsTanzaniaLimited" target="_blank" rel="noopener" class="social-btn" title="YouTube">
+                <i data-lucide="youtube" style="width:16px;height:16px"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form reveal" id="contact-form-wrap">
+            <div class="form-title">Send Us a Message</div>
+
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="f-name">Full Name *</label>
+                  <input type="text" id="f-name" name="name" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label for="f-email">Email *</label>
+                  <input type="email" id="f-email" name="email" placeholder="your@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="f-phone">Phone</label>
+                  <input type="tel" id="f-phone" name="phone" placeholder="+255 …" />
+                </div>
+                <div class="form-group">
+                  <label for="f-company">Company</label>
+                  <input type="text" id="f-company" name="company" placeholder="Your company name" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="f-service">Service Needed</label>
+                <select id="f-service" name="service">
+                  <option value="">Select a service…</option>
+                  <option>Port &amp; Customs Clearance</option>
+                  <option>Container Storage</option>
+                  <option>Road Transportation</option>
+                  <option>Freight Forwarding</option>
+                  <option>Hazardous Goods Transport</option>
+                  <option>Abnormal Transport</option>
+                  <option>General Inquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="f-message">Message *</label>
+                <textarea id="f-message" name="message" placeholder="Tell us about your logistics needs…" required></textarea>
+              </div>
+
+              <button type="submit" class="form-submit" id="submit-btn">
+                <i data-lucide="send" style="width:15px;height:15px"></i>
+                Send Message
+              </button>
+
+              <div class="form-msg" id="form-msg"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── FOOTER ──── -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#hero" class="nav-logo" style="text-decoration:none">
+              <div class="nav-logo-mark">VLT</div>
+              <div class="nav-logo-text">
+                <span>Vikram Logistics Tanzania</span>
+                <span>One-Stop Logistics Provider</span>
+              </div>
+            </a>
+            <p class="footer-brand-desc">
+              A young and dynamic company with an experienced management team, delivering integrated logistics solutions across East and Central Africa since 2017.
+            </p>
+            <div class="social-links">
+              <a href="https://www.linkedin.com/company/vikram-logistics-tanzania-limited" target="_blank" rel="noopener" class="social-btn" title="LinkedIn">
+                <i data-lucide="linkedin" style="width:14px;height:14px"></i>
+              </a>
+              <a href="https://www.facebook.com/Vikramlogistics.co.tz/" target="_blank" rel="noopener" class="social-btn" title="Facebook">
+                <i data-lucide="facebook" style="width:14px;height:14px"></i>
+              </a>
+              <a href="https://www.instagram.com/_vikram_logistics/" target="_blank" rel="noopener" class="social-btn" title="Instagram">
+                <i data-lucide="instagram" style="width:14px;height:14px"></i>
+              </a>
+              <a href="https://www.youtube.com/@VikramLogisticsTanzaniaLimited" target="_blank" rel="noopener" class="social-btn" title="YouTube">
+                <i data-lucide="youtube" style="width:14px;height:14px"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul class="footer-links">
+              <li><a href="#services">Port &amp; Customs Clearance</a></li>
+              <li><a href="#services">Container Storage</a></li>
+              <li><a href="#services">Road Transportation</a></li>
+              <li><a href="#services">Freight Forwarding</a></li>
+              <li><a href="#services">Hazardous Goods</a></li>
+              <li><a href="#services">Abnormal Transport</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li><a href="#about">About VLT</a></li>
+              <li><a href="#coverage">Coverage</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="https://www.vikramlogistics.co.tz" target="_blank" rel="noopener">Official Website</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <div class="footer-contact-item">
+              <i data-lucide="map-pin" style="width:14px;height:14px"></i>
+              <span>Urban Rose Tower, Mezzanine Floor, Jamhuri/Asia Street, Dar es Salaam</span>
+            </div>
+            <div class="footer-contact-item">
+              <i data-lucide="phone" style="width:14px;height:14px"></i>
+              <a href="tel:+255715439843" style="color:var(--c-muted);text-decoration:none">+255 715 439 843</a>
+            </div>
+            <div class="footer-contact-item">
+              <i data-lucide="mail" style="width:14px;height:14px"></i>
+              <a href="mailto:md@vikramlogistics.co.tz" style="color:var(--c-muted);text-decoration:none">md@vikramlogistics.co.tz</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2025 Vikram Logistics Tanzania Limited. All rights reserved.</p>
+          <p>Registered under BRELA | <a href="https://www.vikramlogistics.co.tz" target="_blank" rel="noopener">vikramlogistics.co.tz</a></p>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+    <i data-lucide="chevron-up" style="width:20px;height:20px"></i>
+  </button>
+
+  <script>
+  // ──────────────────────────────────────────
+  // INTERACTIVE GRADIENT CANVAS BACKGROUND
+  // ──────────────────────────────────────────
+  (function() {
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, mx = 0.5, my = 0.5, time = 0;
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('mousemove', e => {
+      mx = e.clientX / W;
+      my = e.clientY / H;
+    });
+
+    function draw() {
+      time += 0.004;
+      ctx.clearRect(0, 0, W, H);
+
+      // Base dark background
+      ctx.fillStyle = '#060d1a';
+      ctx.fillRect(0, 0, W, H);
+
+      // Orb 1 — gold, follows mouse
+      const g1x = W * (0.2 + mx * 0.6);
+      const g1y = H * (0.1 + my * 0.5);
+      const r1 = W * 0.45;
+      const grd1 = ctx.createRadialGradient(g1x, g1y, 0, g1x, g1y, r1);
+      grd1.addColorStop(0,   'rgba(232,163,37,0.12)');
+      grd1.addColorStop(0.5, 'rgba(232,163,37,0.04)');
+      grd1.addColorStop(1,   'rgba(0,0,0,0)');
+      ctx.fillStyle = grd1;
+      ctx.fillRect(0, 0, W, H);
+
+      // Orb 2 — teal, drifts opposite
+      const g2x = W * (0.8 - mx * 0.4 + Math.sin(time) * 0.06);
+      const g2y = H * (0.7 - my * 0.3 + Math.cos(time * 0.8) * 0.07);
+      const r2 = W * 0.55;
+      const grd2 = ctx.createRadialGradient(g2x, g2y, 0, g2x, g2y, r2);
+      grd2.addColorStop(0,   'rgba(25,198,181,0.10)');
+      grd2.addColorStop(0.5, 'rgba(25,198,181,0.03)');
+      grd2.addColorStop(1,   'rgba(0,0,0,0)');
+      ctx.fillStyle = grd2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Orb 3 — deep blue pulse
+      const g3x = W * (0.5 + Math.sin(time * 0.5) * 0.18);
+      const g3y = H * (0.5 + Math.cos(time * 0.4) * 0.2);
+      const r3 = W * 0.35;
+      const grd3 = ctx.createRadialGradient(g3x, g3y, 0, g3x, g3y, r3);
+      grd3.addColorStop(0,   'rgba(14,61,120,0.15)');
+      grd3.addColorStop(1,   'rgba(0,0,0,0)');
+      ctx.fillStyle = grd3;
+      ctx.fillRect(0, 0, W, H);
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  // ──────────────────────────────────────────
+  // CUSTOM CURSOR
+  // ──────────────────────────────────────────
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+  let rx = 0, ry = 0, cx = 0, cy = 0;
+
+  document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+
+  (function animCursor() {
+    rx += (cx - rx) * 0.15;
+    ry += (cy - ry) * 0.15;
+    cursor.style.left = cx + 'px';
+    cursor.style.top  = cy + 'px';
+    ring.style.left   = rx + 'px';
+    ring.style.top    = ry + 'px';
+    requestAnimationFrame(animCursor);
+  })();
+
+  document.querySelectorAll('a,button,input,select,textarea,[onclick]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width  = '20px';
+      cursor.style.height = '20px';
+      ring.style.width    = '54px';
+      ring.style.height   = '54px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width  = '12px';
+      cursor.style.height = '12px';
+      ring.style.width    = '36px';
+      ring.style.height   = '36px';
+    });
+  });
+
+  // ──────────────────────────────────────────
+  // NAVBAR
+  // ──────────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+
+  // ──────────────────────────────────────────
+  // TICKER STRIP
+  // ──────────────────────────────────────────
+  const tickerItems = [
+    '🚛 Port & Customs Clearance',
+    '📦 Container Storage',
+    '🛣️ Road Transportation',
+    '✈️ Freight Forwarding',
+    '⚠️ Hazardous Goods Transport',
+    '🏗️ Abnormal Transport',
+    '🌍 Tanzania · Kenya · Uganda · Rwanda',
+    '📞 +255 715 439 843',
+    '#VikramDelivers',
+    '🚛 Port & Customs Clearance',
+    '📦 Container Storage',
+    '🛣️ Road Transportation',
+    '✈️ Freight Forwarding',
+    '⚠️ Hazardous Goods Transport',
+    '🏗️ Abnormal Transport',
+    '🌍 Tanzania · Kenya · Uganda · Rwanda',
+    '📞 +255 715 439 843',
+    '#VikramDelivers'
+  ];
+
+  const track = document.getElementById('ticker-track');
+  tickerItems.forEach(item => {
+    const span = document.createElement('span');
+    span.className = 'ticker-item';
+    span.innerHTML = `${item}<span class="ticker-dot"></span>`;
+    track.appendChild(span);
+  });
+
+  // ──────────────────────────────────────────
+  // SERVICES GRID (data-driven)
+  // ──────────────────────────────────────────
+  const services = [
+    { name:'Port & Customs Clearance', icon:'anchor', desc:'End-to-end customs documentation and port clearance across Tanzania\'s major ports including Dar es Salaam and Tanga.' },
+    { name:'Container Storage', icon:'box', desc:'Secure, strategically located container storage facilities with advanced inventory management systems.' },
+    { name:'Road Transportation', icon:'truck', desc:'Long-haul road haulage across Tanzania and all East & Central African countries with a large, well-maintained fleet.' },
+    { name:'Freight Forwarding', icon:'package', desc:'Complete freight forwarding solutions covering air, sea and road shipments for both import and export cargo.' },
+    { name:'Hazardous Goods Transport', icon:'alert-triangle', desc:'Specialized handling and transport of hazardous materials in full compliance with international safety regulations.' },
+    { name:'Abnormal Transport', icon:'maximize-2', desc:'Heavy-lift and over-dimensional cargo transport with specialized equipment and highly experienced operators.' }
+  ];
+
+  const grid = document.getElementById('services-grid');
+  services.forEach((svc, i) => {
+    const card = document.createElement('div');
+    card.className = 'service-card reveal';
+    card.style.transitionDelay = (i * 0.08) + 's';
+    card.innerHTML = `
+      <div class="service-icon"><i data-lucide="${svc.icon}" style="width:22px;height:22px"></i></div>
+      <div class="service-name">${svc.name}</div>
+      <div class="service-desc">${svc.desc}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // ──────────────────────────────────────────
+  // STATS GRID
+  // ──────────────────────────────────────────
+  const statsData = [
+    { val:'8+', label:'Countries Served' },
+    { val:'50+', label:'Fleet Vehicles' },
+    { val:'10K+', label:'Social Followers' },
+    { val:'7+', label:'Years of Experience' }
+  ];
+
+  const statsGrid = document.getElementById('stats-grid');
+  statsData.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'stat-item';
+    el.innerHTML = `<div class="stat-num">${s.val}</div><div class="stat-label">${s.label}</div>`;
+    statsGrid.appendChild(el);
+  });
+
+  // ──────────────────────────────────────────
+  // COVERAGE COUNTRIES
+  // ──────────────────────────────────────────
+  const countries = ['Tanzania (HQ)', 'Kenya', 'Uganda', 'Rwanda', 'Burundi', 'DR Congo', 'Zambia', 'Malawi'];
+  const coverageDiv = document.getElementById('coverage-countries');
+  countries.forEach(c => {
+    const badge = document.createElement('div');
+    badge.className = 'country-badge';
+    badge.innerHTML = `<span class="country-dot"></span>${c}`;
+    coverageDiv.appendChild(badge);
+  });
+
+  // ──────────────────────────────────────────
+  // SCROLL REVEAL
+  // ──────────────────────────────────────────
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  // Re-observe after services are injected
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    // Re-init lucide icons
+    lucide.createIcons();
+  }, 50);
+
+  // ──────────────────────────────────────────
+  // CONTACT FORM SUBMISSION
+  // ──────────────────────────────────────────
+  document.getElementById('contact-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const msg = document.getElementById('form-msg');
+    const form = this;
+
+    btn.disabled = true;
+    btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin-icon" style="animation:spin 0.8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Sending…`;
+
+    const data = {
+      name:    document.getElementById('f-name').value.trim(),
+      email:   document.getElementById('f-email').value.trim(),
+      phone:   document.getElementById('f-phone').value.trim(),
+      company: document.getElementById('f-company').value.trim(),
+      service: document.getElementById('f-service').value,
+      message: document.getElementById('f-message').value.trim()
+    };
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+
+      msg.style.display = 'block';
+      if (result.success) {
+        msg.className = 'form-msg success';
+        msg.textContent = `✓ ${result.message} Reference: ${result.referenceId}`;
+        form.reset();
+      } else {
+        msg.className = 'form-msg error';
+        msg.textContent = '✕ ' + (result.error || 'Something went wrong. Please try again.');
+      }
+    } catch(err) {
+      msg.style.display = 'block';
+      msg.className = 'form-msg error';
+      msg.textContent = '✕ Network error. Please email us directly at md@vikramlogistics.co.tz';
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = `<i data-lucide="send" style="width:15px;height:15px"></i> Send Message`;
+    lucide.createIcons();
+    setTimeout(() => { msg.style.display = 'none'; }, 7000);
+  });
+
+  // ──────────────────────────────────────────
+  // INIT LUCIDE ICONS
+  // ──────────────────────────────────────────
+  lucide.createIcons();
+
+  </script>
+</body>
+</html>
